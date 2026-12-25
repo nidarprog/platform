@@ -1,0 +1,19 @@
+### IntelliJ project files ###
+.idea/
+*.iml
+
+### Gradle ###
+.gradle/
+build/
+
+### Sensitive data ###
+.env
+.env.*
+!.env.example
+
+### Local logs ###
+*.log
+
+### Windows ###
+Thumbs.db
+Desktop.ini
