@@ -17,3 +17,16 @@ build/
 ### Windows ###
 Thumbs.db
 Desktop.ini
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Compiled files
+out/
+*.class
+
+# Generated reports
+reports/
+
+# Environment and secrets
+.env

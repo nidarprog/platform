@@ -1,14 +1,31 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+﻿import logdoctor.LogAnalyzer
+import logdoctor.N8nClient
+import java.io.File
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+fun main() {
+    val analyzer = LogAnalyzer()
+    val n8nClient = N8nClient()
+
+    val logs = File("samples/system-log.txt").readLines()
+
+    val errors = analyzer.findErrors(logs)
+    val warnings = analyzer.findWarnings(logs)
+
+    println("=== AI LOG DOCTOR ===")
+    println("Total logs: ${logs.size}")
+    println("Errors: ${errors.size}")
+    println("Warnings: ${warnings.size}")
+
+    println("\nSending logs to n8n...")
+    println("Waiting for AI analysis...\n")
+
+    try {
+        val report = n8nClient.analyzeLogs(errors, warnings)
+
+        println("=== AI REPORT ===")
+        println(report)
+
+    } catch (e: Exception) {
+        println("Analysis failed: ${e.message}")
     }
 }
