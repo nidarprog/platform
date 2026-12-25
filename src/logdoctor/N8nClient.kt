@@ -31,7 +31,7 @@ class N8nClient {
         val request = HttpRequest.newBuilder()
             .uri(URI.create(webhookUrl))
             .header("Content-Type", "application/json")
-            .header("Accept", "application/json")
+            .header("Accept", "text/plain")
             .timeout(Duration.ofMinutes(5))
             .POST(HttpRequest.BodyPublishers.ofString(json))
             .build()

@@ -1,10 +1,12 @@
 ﻿import logdoctor.LogAnalyzer
 import logdoctor.N8nClient
+import logdoctor.ReportWriter
 import java.io.File
 
 fun main() {
     val analyzer = LogAnalyzer()
     val n8nClient = N8nClient()
+    val reportWriter = ReportWriter()
 
     val logs = File("samples/system-log.txt").readLines()
 
@@ -22,10 +24,20 @@ fun main() {
     try {
         val report = n8nClient.analyzeLogs(errors, warnings)
 
+        require(report.isNotBlank()) {
+            "AI report is empty"
+        }
+
         println("=== AI REPORT ===")
         println(report)
 
+        val file = reportWriter.saveReport(report)
+
+        println("\n=== REPORT SAVED ===")
+        println(file.absolutePath)
+
     } catch (e: Exception) {
-        println("Analysis failed: ${e.message}")
+        System.err.println("Analysis failed: ${e.message}")
+        kotlin.system.exitProcess(1)
     }
 }
